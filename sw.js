@@ -1,6 +1,6 @@
 /* Nura PWA service worker — offline shell + runtime cache.
    Lives at <base>/sw.js and only controls <base>/. */
-const VERSION = 'nura-v1';
+const VERSION = 'nura-v2';
 const BASE = new URL('./', self.location.href).pathname;
 const SHELL = `${BASE}`;
 const PRECACHE = [
