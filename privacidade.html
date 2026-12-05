@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Política de Privacidade — Nura</title>
+<meta name="description" content="Como o Nura trata seus dados de nutrição e treino." />
+<style>
+  :root { --ink:#2A2320; --sub:#6E645B; --line:rgba(74,56,38,.14); --bg:#F6EEE2; --card:#FFF9F0; --teal:#0D9488; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:40px 22px 72px; }
+  header { display:flex; gap:14px; align-items:center; margin-bottom:8px; }
+  header img { width:44px; height:44px; border-radius:12px; }
+  h1 { font-size:26px; margin:0; letter-spacing:-.02em; }
+  .tag { font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--sub); }
+  .meta { color:var(--sub); font-size:13.5px; margin:6px 0 26px; }
+  h2 { font-size:18px; margin:34px 0 10px; }
+  p, li { color:#3A322C; }
+  ul { padding-left:20px; }
+  card, .box { display:block; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 18px; margin:16px 0; }
+  a { color:var(--teal); }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14.5px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:var(--sub); font-size:13.5px; }
+  code { background:rgba(74,56,38,.08); padding:1px 5px; border-radius:5px; font-size:13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/logo-120.png" alt="Nura" />
+    <div>
+      <div class="tag">Nura</div>
+      <h1>Política de Privacidade</h1>
+    </div>
+  </header>
+  <p class="meta">Última atualização: 5 de dezembro de 2026 · Versão 1.7</p>
+
+  <div class="box">
+    <strong>Resumo:</strong> seus dados de nutrição e treino ficam no seu aparelho. A conta Google é
+    opcional e serve só para sincronizar entre aparelhos. Não vendemos dados, não exibimos anúncios
+    e não usamos rastreadores de terceiros.
+  </div>
+
+  <h2>1. Quem somos</h2>
+  <p>O Nura é um aplicativo pessoal de acompanhamento de calorias, água, peso e treino. O controlador
+  dos dados é o desenvolvedor do app, contato
+  <a href="mailto:moisesufc.tintin@gmail.com">moisesufc.tintin@gmail.com</a>.</p>
+
+  <h2>2. Quais dados o app trata</h2>
+  <table>
+    <tr><th>Dado</th><th>Para quê</th><th>Onde fica</th></tr>
+    <tr><td>Nome, peso, altura, idade, sexo, metas</td><td>Calcular suas metas calóricas e de água</td><td>Aparelho (SQLite). Na nuvem só se você entrar na conta.</td></tr>
+    <tr><td>Refeições, alimentos, água, treinos, fotos de progresso</td><td>Montar seu diário e seus gráficos</td><td>Aparelho; sincroniza se você logar</td></tr>
+    <tr><td>Fotos de refeições e de planos alimentares</td><td>Estimar calorias e montar a dieta por IA</td><td>Enviadas para processamento e não são guardadas em nossos servidores</td></tr>
+    <tr><td>Áudio do assistente de voz</td><td>Transcrever seu pedido</td><td>Processado no aparelho (Whisper local) quando disponível</td></tr>
+    <tr><td>Conta Google: nome, e-mail, foto</td><td>Identificar você e sincronizar</td><td>Supabase (infraestrutura) com RLS por usuário</td></tr>
+    <tr><td>Galera: apelido, código de 6 caracteres, treinos, mensagens</td><td>Funcionar o grupo com seus amigos</td><td>Supabase, visível apenas aos membros do desafio</td></tr>
+  </table>
+
+  <h2>3. Base legal e finalidade (LGPD)</h2>
+  <p>Tratamos dados de saúde e hábitos com base no seu <strong>consentimento</strong> e na
+  <strong>execução do serviço</strong> que você pediu (art. 7º, I e VIII, da Lei 13.709/2018).
+  Não usamos seus dados para publicidade, perfilamento comercial ou venda.</p>
+
+  <h2>4. Com quem compartilhamos</h2>
+  <ul>
+    <li><strong>Supabase</strong> — banco de dados e autenticação, quando você usa a conta.</li>
+    <li><strong>Google</strong> — apenas para o login (OAuth). O Nura não acessa seu Gmail, contatos ou Drive.</li>
+    <li><strong>Open Food Facts</strong> — busca pública de alimentos por nome ou código de barras; a consulta não leva dados pessoais.</li>
+    <li><strong>Provedor de IA</strong> — recebe o texto, a foto ou o PDF que <em>você</em> envia para estimar calorias ou montar a dieta. Não enviamos sua identidade junto.</li>
+  </ul>
+  <p>Não fazemos transferência internacional para outros fins além desses provedores de infraestrutura.</p>
+
+  <h2>5. Segurança</h2>
+  <ul>
+    <li>Cada conta só acessa as próprias linhas (Row Level Security no banco).</li>
+    <li>O token de sessão fica no armazenamento seguro do aparelho (Keychain/Keystore).</li>
+    <li>Você pode ativar <strong>criptografia ponta a ponta</strong> na tela de conta: o que sobe para a nuvem fica cifrado com uma frase que só você conhece. Nesse modo, nem nós conseguimos ler.</li>
+    <li>Chaves de API e identificadores de instalação nunca são sincronizados.</li>
+  </ul>
+
+  <h2>6. Por quanto tempo guardamos</h2>
+  <p>Os dados do aparelho ficam até você desinstalar o app ou apagar. Os dados da nuvem ficam
+  enquanto a conta existir. Ao tocar em <em>Excluir conta</em>, os dados da nuvem são apagados
+  imediatamente (inclusive fotos) e o aparelho continua com o que é seu.</p>
+
+  <h2>7. Seus direitos</h2>
+  <ul>
+    <li><strong>Acesso e portabilidade</strong>: Conta → <em>Exportar meus dados</em> gera um JSON com tudo.</li>
+    <li><strong>Correção</strong>: edite perfil, refeições e treinos a qualquer momento.</li>
+    <li><strong>Exclusão</strong>: Conta → <em>Excluir conta</em>, ou desinstale o app para apagar o local.</li>
+    <li><strong>Revogação</strong>: saia da conta ou remova o acesso em <a href="https://myaccount.google.com/permissions">myaccount.google.com</a>.</li>
+  </ul>
+  <p>Você também pode escrever para o contato acima — respondemos em até 15 dias.</p>
+
+  <h2>8. Crianças e adolescentes</h2>
+  <p>O app é destinado a maiores de 18 anos, ou a menores com autorização e acompanhamento de
+  responsável. Não coletamos dados de crianças de forma consciente.</p>
+
+  <h2>9. Cookies e tecnologias</h2>
+  <p>A versão web usa apenas armazenamento local do navegador para funcionar offline (seus dados e
+  o estado do app). Não usamos cookies de publicidade, pixels ou análise de terceiros.</p>
+
+  <h2>10. Mudanças desta política</h2>
+  <p>Se mudarmos algo relevante, atualizamos esta página e a data no topo. Mudanças grandes são
+  avisadas dentro do app antes de valerem.</p>
+
+  <footer>
+    Nura · <a href="/termos.html">Termos de uso</a> · <a href="/">Abrir o app</a><br />
+    Dúvidas sobre privacidade: <a href="mailto:moisesufc.tintin@gmail.com">moisesufc.tintin@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
